@@ -17,6 +17,7 @@ alias powertop="sudo powertop"
 alias vpi="vim +PluginInstall +qall"
 alias qq="exit"
 alias ll="less"
+alias screen="screen -T xterm-256color"
 #   ---------------------------------------
 #   7.  DATE & TIME MANAGEMENT
 #   ---------------------------------------

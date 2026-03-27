@@ -8,7 +8,6 @@ env_default LESS '-R'
 
 ## super user alias
 alias _='sudo'
-alias please='sudo'
 
 ## more intelligent acking for ubuntu users
 if which ack-grep &> /dev/null; then
@@ -44,3 +43,9 @@ mmn () { [[ -n "$1" ]] && nroff -man "$1" | $PAGER; }
 mkcd () { [[ -n "$1" ]] && mkdir -p "$@" && eval cd "\"\$$#\""; } 
 psg() { [[ -n "$1" ]] && ps axuw | grep "$1" | grep -v grep; }
 
+# commandline speedtest
+speedtest() {
+  curl -s \
+    https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py \
+    | python -
+}

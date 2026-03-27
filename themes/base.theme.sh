@@ -301,7 +301,7 @@ function svn_prompt_vars {
 # - .hg is located in ~/Projects/Foo/.hg
 # - get_hg_root starts at ~/Projects/Foo/Bar and sees that there is no .hg directory, so then it goes into ~/Projects/Foo
 function get_hg_root {
-    local CURRENT_DIR=$(pwd)
+    local CURRENT_DIR="$(pwd)"
 
     while [ "$CURRENT_DIR" != "/" ]; do
         if [ -d "$CURRENT_DIR/.hg" ]; then
@@ -309,7 +309,7 @@ function get_hg_root {
             return
         fi
 
-        CURRENT_DIR=$(dirname $CURRENT_DIR)
+        CURRENT_DIR=$(dirname "$CURRENT_DIR")
     done
 }
 
@@ -324,7 +324,7 @@ function hg_prompt_vars {
     SCM_PREFIX=${HG_THEME_PROMPT_PREFIX:-$SCM_THEME_PROMPT_PREFIX}
     SCM_SUFFIX=${HG_THEME_PROMPT_SUFFIX:-$SCM_THEME_PROMPT_SUFFIX}
 
-    HG_ROOT=$(get_hg_root)
+    HG_ROOT="$(get_hg_root)"
 
     if [ -f "$HG_ROOT/branch" ]; then
         # Mercurial holds it's current branch in .hg/branch file
